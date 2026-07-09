@@ -1,0 +1,19 @@
+n=int(input())
+v=list(map(int,input().split()))
+mp=[0]*5
+for i in range(n):
+    mp[v[i]]+=1
+ans=mp[4]
+ans+=min(mp[3],mp[1])
+ans+=mp[2]//2
+mn=min(mp[3],mp[1])
+mp[3]-=mn
+mp[1]-=mn
+ans+=mp[3]
+if(mp[2]&1):
+    ans+=1
+    mp[1]=max(0,mp[1]-2)
+ans+=mp[1]//4
+if(mp[1]%4!=0):
+    ans+=1
+print(ans)
